@@ -1,0 +1,34 @@
+wsl -u root
+psql -t -P format=unaligned -c 'show hba_file';
+sudo find -name pg_hba.conf
+/etc/postrgesql/17/main
+
+# pseudo login linux user as postgres
+sudo -i -u postgres
+
+# enter to psql
+psql
+ALTER USER postgres WITH PASSWORD 'some_password';
+# create user
+CREATE USER your_new_username WITH ENCRYPTED PASSWORD 'your_password';
+# super role
+ALTER USER your_new_username WITH SUPERUSER;
+ALTER USER your_new_username WITH CREATEROLE;
+# your_new_username can alter role himself
+ALTER USER your_new_username WITH CREATEDB;
+# create db for user
+CREATE DATABASE your_database_name OWNER your_username;
+GRANT ALL PRIVILEGES ON DATABASE your_database_name TO your_new_username;
+
+# restart psql config
+systemctl restart postgresql@17-main.service
+
+# logout as postgres user
+exit
+
+vim /etc/postrgesql/17/main/pg_hba.conf (md5=login with password (psql -U your_new_username), peer=login with current linux username)
+# Database administrative login by Unix domain socket
+local   all             postgres                                md5
+
+# "local" is for Unix domain socket connections only
+local   all             all                                     md5

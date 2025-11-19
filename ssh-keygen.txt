@@ -1,0 +1,24 @@
+ssh-keygen
+cat ~/.ssh/id_ed25519.pub
+# in project
+git config --global user.name "{{ user_name }}"
+git config --global user.email "{{ user_email }}"
+
+
+# few git accounts
+ssh-keygen -t ed25519 -C "{{ user_email }}" -f ~/.ssh/{{ file_name }}
+# enter password
+
+ssh-add ~/.ssh/{{ file_name }}
+# Could not open a connection to your authentication agent
+# eval $(ssh-agent)
+# ssh-add ~/.ssh/{{ file_name }} not .pub
+
+# identity added: path_to_file ({{ user_email) }}
+# add {{file_name}}.pub to github acounnt
+
+# in project configure user
+git config user.name "{{ user_name }}"
+git config user.email "{{ user_email }}"
+# check remote origin
+git remote -v
