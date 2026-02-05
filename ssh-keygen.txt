@@ -5,9 +5,12 @@ git config --global user.name "{{ user_name }}"
 git config --global user.email "{{ user_email }}"
 
 
-# few git accounts
+# few git accounts (file_name without .pub, .pub added automatically)
 ssh-keygen -t ed25519 -C "{{ user_email }}" -f ~/.ssh/{{ file_name }}
-# enter password
+# enter password on each acc
+
+# change pass phrase
+ssh-keyget -p -f ~/.ssh/{{ file_name }}
 
 ssh-add ~/.ssh/{{ file_name }}
 # Could not open a connection to your authentication agent
@@ -22,3 +25,10 @@ git config user.name "{{ user_name }}"
 git config user.email "{{ user_email }}"
 # check remote origin
 git remote -v
+
+# check indentities
+ssh-add -l
+
+# remove all identities
+eval "ssh-agent -s"
+ssh-add -D
