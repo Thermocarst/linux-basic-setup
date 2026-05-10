@@ -12,7 +12,7 @@ ssh-keygen -t ed25519 -C "{{ user_email }}" -f ~/.ssh/{{ file_name }}
 # change pass phrase
 ssh-keyget -p -f ~/.ssh/{{ file_name }}
 
-ssh-add ~/.ssh/{{ file_name }}
+ssh-add ~/.ssh/{{ file_name }} (without .pub)
 # Could not open a connection to your authentication agent
 # eval $(ssh-agent)
 # ssh-add ~/.ssh/{{ file_name }} not .pub

@@ -1,0 +1,2 @@
+sudo find $HOME -iname "*.desktop" | grep gns3
+sudo usermod -aG libvirt dell

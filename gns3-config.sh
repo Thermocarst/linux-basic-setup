@@ -1,10 +1,37 @@
+# https://github.com/GNS3/vpcs/releases
+# have conflict vpcs must be >= 0.6.1 but not 0.8
+# /usr/bin/vpcs
+# sudo apt install vpcs
 
-sudo apt install vpcs
 sudo apt update
 # sudo apt install snapd
-sudo snap install dynamips
+
+# install manually
+cd /usr/lib
+git clone https://github.com/GNS3/dynamips.git
+cd dynamips
+mkdir build
+cd build
+cmake ..
+make install
+# /usr/local/bin/dynamips
+# sudo snap install dynamips
+
 # get access to NAT, but this package 
+
 # sudo apt install ubridge	# tunel
+
+# https://github.com/GNS3/ubridge
+cd /usr/lib/
+git clone https://github.com/GNS3/ubridge.git
+sudo apt install libpcap-dev
+cd /usr/lib/ubridge
+make
+sudo make install
+
+# sudo ss -tlp | grep 3080
+# ps -ax | grep gns3
+
 # sudo apt install libvirt	# some components
 
 # for mikrotik console
